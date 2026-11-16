@@ -1,0 +1,77 @@
+---
+title: "Verify Feature Visibility Under Glare in UI20 Inspection Photos"
+description: "Use paired reference photos to check how reflections, exposure and image processing affect the evidence delivered by a quoted UI20 inspection configuration."
+sidebarTitle: "UI20 glare acceptance"
+---
+
+Published by UNITED UAV Official
+
+A bright reflection on a roof panel can erase the appearance of a seam while the rest of the image looks sharp. A buyer reviewing the photograph needs to know whether the seam was visible in the recorded pixels and whether the inspection team could make the required judgment. The same question can arise on coated cladding, a stainless steel enclosure or a painted utility cabinet. A ground demonstration with known features gives a receiving team something it can score before it depends on the equipment for an inspection.
+
+## Identify the feature and the quoted camera setup
+
+The [UI20 inspection aircraft listing](https://store.uniteduav.com/products/ui20-inspection-drone?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_ui20_inspection_glare_20261116&utm_content=ui20_inspection_glare_acceptance) offers a ZT30 EO Pod, an A8 mini Zoom Gimbal Camera and a 3-Axis YL-1 Searchlight as separate options. Ask the supplier to state which camera and lighting equipment the quote includes, including the exact hardware label and revision of the light. Put the proposed combination on the sample request. The selectors describe purchase choices, while the delivered configuration needs its own compatibility confirmation and sample images.
+
+Write the viewing task in terms the receiver can score. For a sheet metal roof, that might be identifying whether a known interruption appears along a seam. For a coated panel, the receiver might need to follow a faint change in the edge of a coating. Include a small reference feature whose position and expected appearance another person can verify. A feature that only the technician who made the sample knows how to identify is a poor basis for a comparison between suppliers.
+
+Use a sample with the same finish and curvature as the asset when those characteristics affect the decision. Bare metal, a satin painted surface and a gloss coating can return the same light differently. A flat chart can help validate resolution and exposure. A curved or angled coupon can show whether a highlight obscures the feature over a range of viewing positions. Record the visible finish, the location of the feature and a clear reference image before introducing a reflection. Keep an unmarked copy for any reviewer who needs to assess the image without seeing the answer.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/UI20-Drone-Unfolded-Image-for-sale.webp?v=1757673733" alt="UI20 inspection aircraft with its four arms extended on a white background" />
+
+## Use a matched image pair to isolate the reflection
+
+Have the supplier provide a stationary comparison under controlled conditions. Start with the feature visible and record the camera, lens or zoom state, exposure information and the positions of the camera, target and light. Ask for a second original with the reflection crossing the feature. For the first comparison, change the light or target angle while holding the other inputs steady. If the view changes too, record that change and keep the feature large enough in both images for a valid comparison. This helps the reviewer see whether the effect moves with the reflection or stays tied to the subject.
+
+A smooth surface can reflect light strongly in particular directions. A small change in viewing geometry can move the highlight across a seam or away from it. A visibly bright region can also come from light scattering in the lens or a translucent cover. Effects like these can reduce local detail even before the image reaches the brightest recorded value. When a patch looks washed out, compare its position and surrounding features with the reference. An illumination change that restores the known feature provides stronger evidence than an isolated frame with a broad bright patch. [Edmund Optics on illumination and image contrast](https://www.edmundoptics.ca/knowledge-center/application-notes/illumination/choose-the-correct-illumination)
+
+Ask for an ambient-only set and a matched set with the quoted light if the use case requires that light. Keep the light state and camera settings on the capture sheet. The added light can improve one side of a panel and introduce another highlight on a shiny portion of the same surface. Where automatic exposure is part of the intended workflow, first obtain a set with matched settings to isolate the effect of the light. Then ask the supplier to repeat the comparison in the proposed automatic mode and retain the settings recorded for each image.
+
+On the capture sheet, draw a small region around the required feature and retain an adjacent patch of the same surface as background. Place both regions on the original image and store their coordinates. A box made entirely of highlight can tell the buyer that a reflection exists. A box that includes the seam and a nearby surface patch can show whether the seam survives beside it. For a comparison that uses different view angles, document how each region corresponds to the same physical feature.
+
+## Check the feature region for clipped and compressed tones
+
+Review the original file at a fixed scale, then check how the delivery copy presents the same area. A highlight can be rendered nearly white while still retaining some differences between pixels. If an export maps several bright tones to the same top value, the exported pixels lose the detail represented by those differences. An even white patch in a processed image can come from the export as well as from capture. Keep the original and compare the two files before asking the supplier for a change in lighting.
+
+When the source format and camera documentation allow it, inspect clipping by channel using the documented encoding and clipping value. A single color channel can reach its limit while a composite view still appears to show texture. If the inspection relies on a color transition, compare the channels relevant to that transition. A JPEG maximum is a property of that representation. Establishing whether the camera sensor itself saturated requires evidence from the camera's original data or a documented capture pipeline. Label a count made from an exported file as an export observation.
+
+Measure the feature region separately from the whole frame. In a fictional export, suppose the middle of the panel has 20,000 pixels in the region used to inspect a seam. If 1,200 of those pixels reach the chosen export clipping value, the local fraction is 6 percent. The same 1,200 pixels would account for just 0.06 percent of a 2,000,000-pixel frame if there were no other clipped pixels. A whole-image statistic would make this concentrated loss easy to miss. Mark where the clipping falls relative to the seam, because a small group at the interruption can matter more than a larger group elsewhere.
+
+## Compare local contrast and check the actual feature
+
+A patch reading can show whether the difference between the feature and its surroundings has weakened. For a dark feature against a lighter background in two otherwise matched images, subtract the mean feature value from the mean background value and divide by the background value. Use a nonzero background, the same region definitions and the same image representation. An export with a nonlinear tone curve can still support a comparison of rendered values under a fixed process. Use linear measurements if the goal is to compare a physical light response, and keep any black-level correction in the record.
+
+In a fictional comparison with a fixed export profile, the reference background averages 160 and the seam patch averages 100. The resulting local contrast is 37.5 percent. In the glare image, assume the background averages 200 and the seam patch averages 185. The contrast drops to 7.5 percent, a decline of 30 percentage points even though the seam patch is brighter. These numbers describe example pixel values. They provide a way to check the arithmetic and illustrate how the available detail can fall as an image gets brighter.
+
+Treat the calculation as supporting evidence alongside the inspection task. The mean of a broad patch can conceal a narrow interruption, especially if only part of the feature passes through the reflection. A useful review asks two people to mark the feature or follow the edge on the delivered image without a visible answer key. Save the marked copies and compare the results with the reference location. If the people disagree, determine whether the image quality limits the decision or the decision rule needs a clearer description. The receiving lead should be able to distinguish a feature that was absent on a usable image from a feature whose area was unreadable.
+
+Include a sample with a continuous seam as well as one with a known interruption. Present both samples under the same lighting conditions. A narrow shadow at a raised edge or a strip of reflected light can resemble an interruption. Ask reviewers to identify the actual position of each finding on the image and compare it with the known sample after scoring. A group of samples that contains only known interruptions can test whether buyers find them, while a continuous seam gives the buyer evidence about false indications. Report these outcomes separately.
+
+If the camera moves between exposures, align the comparison to stable landmarks away from the highlight before drawing the patches. Mark the same physical seam segment in each image. The coordinates can differ because of perspective, rotation or a change in zoom. Compare regions on the original grid when possible. If a region is resampled to align two images, keep that derived image distinct from the original and record how the alignment was made. A contrast change after interpolation can be a processing effect. A pair that cannot be aligned reliably can still support a qualitative reading if the reviewer can identify the relevant feature in both originals.
+
+## Repeat across conditions that the quote is meant to cover
+
+Make a small comparison matrix that reflects the actual inspection problem. For a bright roof seam, record a baseline reflection-free view, a view with the reflection near the seam and one with the reflection crossing it. For a light-assisted demonstration, record the ambient condition and the state of the quoted light for each pair. If inspection is expected on more than one material, ask the supplier to repeat the set with the relevant finish. Limit the conclusion to the conditions represented by the samples. A clear image of a matte test card supplies little evidence for a curved gloss panel under a moving highlight.
+
+Judge the camera choices separately if both the ZT30 EO Pod and A8 mini Zoom Gimbal Camera are being considered. Record the exact model, selected image mode and delivery format for each set. A wide view and a zoomed detail may serve different purposes, and a larger area in pixels can change the contrast measurement if the regions include different material. Compare each option against the same feature outcome and keep the capture settings visible. This makes it possible to explain which parts of the result follow from the camera choice and which follow from how the test was framed.
+
+Keep the order of files when testing the proposed automatic mode. An exposure change can take place as a bright patch enters the frame, and a camera's output may differ between the first frame and a later frame after the view settles. Ask for the short sequence when the delivery workflow will depend on a moving view, with the frame used for inspection identified. If the contrast recovers only in the later frame, document that condition in the sample result. Also record any essential view where the supplier could produce a good example only after several attempts. That information helps the receiver decide whether the proposed evidence set is repeatable.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/UI20-Mounted-Payload-Image.webp?v=1758268697" alt="UI20 product gallery showing camera, light and other payload options" />
+
+## Write a decision the receiving team can repeat
+
+Specify the conditions that need a clear view and the outcome to record when they fail. For example, a buyer could require a visible seam indication at every listed finish and require a second usable view in any condition where specular glare crosses the seam. That rule assigns a clear result to an image set with inadequate coverage. A target that stays unreadable throughout the available samples can be marked inconclusive and sent for another demonstration. If the same finish has a clear, traceable second view, the decision can refer directly to that file.
+
+| Record item | Evidence to retain |
+| --- | --- |
+| Quoted equipment | Aircraft, exact camera, light label and revision, and image mode |
+| Reference | Surface finish, feature definition, expected location and clear original |
+| Matched images | Original and delivery files, light state, positions and capture settings |
+| Local measurements | Region coordinates, clipping basis and pixel counts or contrast readings |
+| Decision | Feature result, applicable conditions, second view and next action |
+
+Keep a copy of the exact delivered image set used for acceptance. If a later sample differs, review the original alongside its export and compare the feature at the same viewing scale. A revised exposure profile, a different light assembly or a change in compression can invalidate a prior comparison even when the aircraft model stays the same. Record which changes require a repeat of the matched images. If a service team can reproduce a disputed result from the record, the buyer has a practical way to distinguish a change in the equipment from a change in how the evidence was produced.
+
+For a failed condition, put the corrective request on the same line as the failing file. If clipping appears only in the delivery copy, ask for the conversion settings and a fresh copy from the retained original. If the known mark is hard to see in the original, ask for another sample of the same finish with a different illumination geometry or a second view. Repeat the scoring on the revised sample and retain both outcomes. The original record helps confirm that the supplier addressed the condition that caused the failure.
+
+When discussing a [UI20 inspection configuration](https://store.uniteduav.com/products/ui20-inspection-drone?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_ui20_inspection_glare_20261116&utm_content=ui20_inspection_glare_acceptance), share the finish, feature and image format that determine acceptance. Ask the supplier for the exact quoted camera and illumination configuration, paired originals and the delivered copies under the agreed conditions. Have the person responsible for reviewing inspections make a decision using that set. A useful quotation can then describe the conditions in which the requested feature was demonstrated and identify the views that still need evidence.
