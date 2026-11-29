@@ -1,0 +1,82 @@
+---
+title: "Compare UIS400 Thermal Inspection Images Without Display-Scale Bias"
+description: "A supplier acceptance method for comparing thermal inspection images: separate display scale from measurement range, challenge scene-dependent rendering, and retain reproducible exports."
+sidebarTitle: "UIS400 thermal image comparison"
+---
+
+Published by UNITED UAV Official
+
+A maintenance reviewer opens two thermal images of the same enclosure. The first shows a bright patch; the second makes that patch almost disappear. The obvious question is whether the enclosure cooled. Before answering, the reviewer needs to know whether the two pictures assign the same colors to the same underlying values. A changing display interval can create a large visual difference without a corresponding change in the observed target. Conversely, separately adjusted pictures can make different conditions look deceptively similar.
+
+This guide gives inspection buyers a way to test that distinction when evaluating a UIS400 aircraft configuration that includes thermal imaging. The current [UIS400 product and payload selection page](https://store.uniteduav.com/products/uis400-drone-utility-inspection?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_uis400_thermal_scale_20261129&utm_content=uis400_thermal_display_scale) describes infrared camera payloads and offers both “Just one drone without any payload” and “UPQL02 Compact Quad-sensor Camera” under “More Payload Option.” Those choices make the quotation configuration important. Ask the supplier to identify the thermal channel, recording format and processing application in the offered package before applying this method. The catalog choices do not establish manual scale control, radiometric export or temperature accuracy.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/drone-utility-inspection-full-view.webp?v=1784546015" alt="Front view of the UIS400 inspection aircraft with four extended arms and a camera fitted beneath the body" />
+
+The useful procurement outcome is a comparison that another reviewer can reproduce. It includes the original evidence, the settings used to render it, and an explicit boundary on what the comparison supports. A visually striking thermal picture can help locate an area for investigation. Establishing a change in component temperature requires an appropriate measurement chain and comparable physical conditions as well as a consistent display.
+
+## Separate the recorded observation from its presentation
+
+Start by identifying the file the camera actually saves. A rendered image contains a presentation of thermal information. A radiometric file may retain underlying measurement-related values and associated metadata, subject to its documented format. A controller screenshot may contain only the final screen pixels, possibly mixed with labels, visible imagery and interface elements. File extensions alone do not settle which information survives. Ask the supplier to open a representative original in the proposed analysis application and demonstrate which fields and values remain available after transfer.
+
+Keep three concepts separate in the acceptance record. The measurement range belongs to the sensor and its applicable calibration or processing mode. The display interval sets the lower and upper values mapped into the chosen palette. The palette assigns visible colors or shades within that interval. A fourth variable, the mapping rule, determines whether the distribution is linear or adjusted using scene content. Recording only the palette name leaves the other variables unknown. A grayscale image can be just as unsuitable for comparison as a colorful one if its mapping changes silently.
+
+For a general manufacturer explanation, the [FLIR Cx manual's thermal image adjustment section](https://docs.flir.com/T810664/en-US/latest/d1010329e1132.html) describes automatic changes to display level and span, manual adjustment, and temperature range as separate controls. That reference explains the distinction; it is not a UIS400 camera manual or evidence of a FLIR device in the offered package. Obtain the actual payload instructions and ask which equivalent controls, if any, are available in the quoted configuration.
+
+Write down the comparison task before choosing those controls. A reviewer searching for a persistent region may need a stable qualitative presentation. A reviewer evaluating a temperature difference needs documented measurement suitability, material assumptions and uncertainty. A reviewer comparing visits also needs comparable asset state and environmental context. The display test addresses one source of inconsistency in those tasks. Passing it does not establish that two acquisitions observed the same physical conditions or that a thermal indication diagnoses a particular fault.
+
+## Calculate how a display can change an unchanged input
+
+Consider a deliberately simplified white-hot grayscale renderer. It maps its lower display limit to zero and its upper limit to 255. Values between the limits receive a proportional output; values outside them are clamped to the nearest endpoint. Its normalized position is the input minus the lower limit, divided by the upper limit minus the lower limit. Multiplying that position by 255 gives the displayed gray value before rounding. This is an illustrative eight-bit display model, not a description of the UIS400 processing algorithm.
+
+Assume the renderer receives a reported input of 42 degrees Celsius. With display limits of 20 and 60 degrees, its normalized position is 0.55 and its rounded gray value is 140. Widen the upper limit to 120 while leaving the lower limit and the input unchanged. The normalized position becomes 0.22 and the rounded gray value becomes 56. The target appears substantially darker even though the assumed input is identical. These numbers demonstrate rendering arithmetic; they are not measured UIS400 temperatures or camera test results.
+
+| Assumed input | Lower display limit | Upper display limit | Normalized position | Rounded gray value |
+| --- | --- | --- | --- | --- |
+| 42 degrees C | 20 degrees C | 60 degrees C | 0.55 | 140 |
+| 42 degrees C | 20 degrees C | 120 degrees C | 0.22 | 56 |
+| 54 degrees C | 30 degrees C | 50 degrees C | 1 after clamping | 255 |
+| 62 degrees C | 30 degrees C | 50 degrees C | 1 after clamping | 255 |
+
+Now compare hypothetical inputs of 38 and 42 degrees within each of the first two intervals. The four-degree difference occupies 25.5 gray levels before rounding in the narrower interval and 10.2 levels in the wider one. The display has allocated less contrast to that difference. It has not reduced the sensor's noise or established a smaller measurement uncertainty. Sharpening or changing palette might improve visibility, but neither action supplies evidence that an apparent difference is a calibrated physical temperature difference.
+
+The last two rows demonstrate display clipping. Two different assumed inputs become the same endpoint color when both exceed the upper display limit. Widening the display interval can reveal their difference only if the source retains distinguishable values. If the acquisition itself saturated or the delivered file contains only the clipped rendered pixels, a later palette change cannot reconstruct the lost distinction. Ask the supplier to show how the proposed software differentiates display clipping from an acquisition or measurement-range limitation, including how it labels an unresolved case.
+
+## Challenge the renderer with a controlled scene change
+
+Use a stationary demonstration to test scene dependence before asking for a representative inspection sample. Have the supplier prepare a stable, accessible reference scene using an appropriate test fixture. Select a target region and a neighboring reference region that remain identifiable throughout the sequence. The demonstration team should manage the fixture and document its stability. This exercise can use a ground setup; it does not require manipulation of operating utility equipment or a flight near an asset simply to test how a file is rendered.
+
+Capture a baseline, a changed composition, and a return to the baseline composition. In the middle view, introduce another region with a different thermal appearance, or change how much background is included, while keeping the original target observable. Record what changed and what remained fixed. If the target's screen color changes when the additional region enters, then returns on the final view, investigate display mapping as a possible cause. The sequence alone cannot prove the target was thermally constant; its independent stability record remains part of the evidence.
+
+Ask for the original saved files from all three views and the corresponding controller or application exports. Where the quoted tools support it, render them again using one documented display interval, palette and mapping mode. Inspect whether the apparent target change persists. If the application uses a selected adjustment region, record that region too. A control labeled automatic can operate on the entire scene or a chosen area. Changing the adjustment area while retaining its label can produce a different result that is hard to explain later.
+
+Retain a record of the settings shown immediately before each capture and after reopening the saved file. Check whether a locked display survives a new file, a mode change or an application restart in the demonstrated workflow. Observe the actual behavior instead of assuming that a lock symbol governs every later export. If the proposed tools cannot retain or reproduce a stable mapping, document that limitation and narrow the deliverable to the observations that can be defended from the available files.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/uis400-drone-inspection-quad-sensor-camera.webp?v=1758994349" alt="UIS400 product gallery image of a separate camera and gimbal assembly with its mounting plate" />
+
+## Define a comparable region before judging a change
+
+A consistent display is useful only when the reviewer compares the intended material region. Define the region using recognizable asset features, then confirm that it lies within the thermal view in each frame. A region selected by the same screen coordinates can move onto another surface after a framing change. A visible-image annotation can also drift relative to the thermal image. Retain the unmarked thermal source and enough visible context to recover the intended location, while treating spatial alignment as a separate verification task.
+
+Avoid changing the question midway through the comparison. A single hot-looking pixel, an area average and the most prominent visible patch describe different observations. Specify which one the review needs and why its footprint is appropriate. For a small component, establish that the actual thermal source gives it usable coverage. Enlarging the display produces more screen pixels without adding independent samples of the object. If the boundary cannot be placed repeatably, preserve the broader assembly-level observation and identify the finer comparison as unresolved.
+
+Keep physical confounders visible in the record. Asset operating state, surface finish, view direction, wetness, sunlight and background radiation can change the signal that reaches the camera. Match the conditions required by the inspection method and record exceptions rather than treating a shared color scale as proof of equivalence. In a repeated-visit report, identify the evidence for comparable load or process state. A stable palette cannot compensate for comparing an idle enclosure with one operating under a different condition.
+
+Use qualified thermographic analysis when the decision depends on quantitative temperature. The review should distinguish a recorded apparent value from a supported estimate of the target surface temperature. The relevant assumptions and uncertainty belong with the measurement. For the display acceptance exercise, keep the conclusion narrower: another reviewer can reproduce the presentation and identify which differences arise from rendering choices. A persistent difference after that check is a reason to examine the acquisition and physical conditions, not an automatic defect classification.
+
+## Test the delivered report as well as the analysis screen
+
+Follow one sample through the entire proposed handoff: original recording, analysis view, exported image and final report. Compare the visible interval endpoints, units, palette and mapping mode at every stage where those details are available. A screenshot can preserve a legend that an export omits. A report application can reuse an old legend beside a newly rendered image. The acceptance record should tie each legend to its actual image and state which application and export preset produced the pair.
+
+Include both a comparison view and a detail view when the task needs them. The comparison view uses the documented shared presentation so the reader can compare observations consistently. A detail view may use a narrower interval to reveal local structure, provided its changed settings are conspicuous. Give the two views distinct captions and retain their relationship to the original file. Otherwise the most dramatic detail image may be copied into a later report and mistaken for evidence of a larger change between assets or visits.
+
+Check the exported report at the size and format used by its reader. A compressed image or a small legend can make different shades hard to distinguish or hide the interval endpoints. Confirm that captions remain attached to the correct images and that neither an automatic crop nor a page layout removes the settings needed for interpretation. Preserve the original export alongside the finished report so the reviewer can distinguish a rendering decision from a later document-production change.
+
+Give an independent reviewer a small mixed set containing shared-scale comparisons, separately adjusted views and a deliberately clipped display example. Ask the reviewer to identify which comparisons support the stated question and explain which evidence is missing from the others. Include examples where the correct outcome is unresolved. Record the reasons for disagreement before changing the instructions. This checks whether the delivered labels and files communicate the method, rather than merely whether the demonstration operator can explain an attractive screen during a sales call.
+
+## Put reproducibility into the quotation and acceptance record
+
+For the UIS400 quotation, identify the aircraft, exact payload, recording application and analysis application separately. The no-payload catalog choice is particularly relevant: a photograph of a camera-equipped aircraft does not define what a different selection includes. Request an example of the original thermal file, its documented metadata, a matching visible-context image where available, and the finished comparison report. Ask the supplier to distinguish controls available during capture from controls available only after opening the file in another application.
+
+The acceptance response should show which source values survive transfer, whether display settings can be recovered, and how the team will handle missing information. It should also identify the demonstrated configuration and software versions so a later change can trigger a focused retest. Replacing a camera, changing an export preset or moving to another report tool can affect this evidence chain even when the aircraft remains the same. Retain both the earlier sample and the new result when such a change is evaluated.
+
+Use the [UIS400 configuration page when requesting a matching sample package](https://store.uniteduav.com/products/uis400-drone-utility-inspection?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_uis400_thermal_scale_20261129&utm_content=uis400_thermal_display_scale) and describe the specific comparison your reviewer must make. A useful response demonstrates an unchanged input rendered differently, a shared presentation reproduced from the available source, and a case where the evidence is insufficient. Those examples give procurement a concrete basis for accepting a review workflow and defining its limits, while leaving temperature measurement and fault diagnosis to the evidence those separate decisions require.
