@@ -1,0 +1,91 @@
+---
+title: "UG62 Payload Records: Distinguish Counter Rollover, Replays and Restarts"
+description: "A technical review method for long-duration payload records: identify counter scope and session boundaries, reconcile duplicate and late arrivals, and test continuity with known sequences."
+sidebarTitle: "UG62 payload record continuity"
+---
+
+Published by UNITED UAV Official
+
+A payload recording can contain the expected number of rows and still omit an observation. A replay can occupy the missing row's place, while a counter returning to zero can be either normal rollover or the start of a new acquisition. On a long recording, treating every repeated number as a duplicate can discard valid data. Treating every decrease as a restart can divide a continuous record into artificial sessions. Both mistakes can survive a review that checks only file size and the first and last timestamps.
+
+The [UG62 hybrid VTOL product page](https://store.uniteduav.com/products/ug62-hybrid-vtol-drone?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_ug62_counter_records_20261203&utm_content=ug62_payload_counter_rollover) describes a fuel-powered aircraft with a Lide 290 two-stroke engine, environmental-monitoring applications and system-integration uses. It declares up to 16 hours of no-load endurance. That no-load figure does not establish endurance with an installed payload. It does make recording continuity a useful procurement question for a proposed long-duration configuration. The listing does not specify a recorder, packet format, sequence-counter width or message cadence; the examples below are hypothetical review fixtures, not UG62 interface specifications.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/ug62-hybrid-vtol-drone-main-view.webp?v=1780407885" alt="UG62 catalog aircraft viewed from the front left with its long wings and landing legs visible" />
+
+## Establish what one counter increment represents
+
+Ask the supplier to identify the event that advances the counter. It might be a sensor conversion, a completed data block, a transmitted message or a record accepted by a downstream application. Those are different boundaries. A transmitter can resend one producer record several times. A recorder can combine many observations into one message. Before interpreting a gap, establish which event the counter describes and whether that event occurs before or after the part of the chain being evaluated.
+
+Define the counter's domain as well as its increment rule. A device might use one sequence for every message type, or a separate sequence for each stream. If status messages share the counter with measurement messages, a jump within the measurement-only export may be fully explained by omitted status records. Conversely, an export that supplies a new continuous row index can conceal gaps in the producer sequence. Retain both the original identity fields and any receiver-assigned index, with their meanings stated separately.
+
+Obtain the field definition: width, signedness, byte order, increment behavior and reset conditions. A value displayed as negative by a signed parser is not automatically a device restart. A field that counts bytes is not interchangeable with one that counts messages. Ask whether values are reserved and whether the device can skip them intentionally. The arithmetic in this guide assumes an unsigned counter that advances by one for each defined record and wraps through zero. Apply that model only where the actual interface supports it.
+
+Draw the evidence boundary at each relevant stage. A producer capture can establish what was generated; a receiving capture establishes what reached that receiver. A sequence that begins only after a recorder's internal queue cannot expose observations lost before that queue. If the supplier can provide only the final export, state that its apparent continuity has a narrower meaning. Counter checks are valuable precisely when their place in the acquisition chain is known, rather than being treated as a universal proof of measurement completeness.
+
+## Give repeated values a session context
+
+A counter value needs more identity than its integer representation. Associate it with the producer, the relevant stream and an acquisition epoch. An epoch is a period during which the stated counter behavior applies without an intervening reset. It might be identified by a documented session token or a boot identifier. Ask which event creates that identity and whether it can be reused after a power interruption, configuration restore or firmware change. A field named session is insufficient evidence of uniqueness by itself.
+
+Distinguish a new file from a new acquisition. A recorder can divide one continuous stream into several files without resetting the producer. It can also append data from a restarted device into an existing file. Directory names and file creation times may describe storage activity rather than the producer's lifecycle. Request the recording manifest and the boundary events needed to connect files to epochs. Keep the original relationship visible when later analysis merges the files into one table.
+
+A restart should have evidence beyond a falling counter. Useful evidence can include a documented startup message, a changed epoch identifier, an interruption recorded by the acquisition system, or a supplier-defined reset indication. State which evidence is authoritative for the offered interface. If only the counter is available and more than one explanation remains possible, preserve an unresolved boundary. Assigning a new epoch during review may help organize the investigation, but that reviewer-assigned label must remain distinguishable from an identity emitted by the producer.
+
+Also preserve how the receiver observed the records. Keep arrival order, file offsets or another stable source locator alongside the producer fields. A later sorted table may help analysis, but the original ordering can reveal a buffered delivery, a replay after reconnect or an unexpected merge. The review should be able to move from a flagged logical record back to the actual bytes or source row without depending on the person who prepared the export.
+
+## Work through rollover before counting losses
+
+An unsigned 16-bit counter has 65,536 possible values, from zero through 65,535. After the last value, a counter following the assumed increment rule returns to zero. At a hypothetical rate of 100 increments per second, one complete cycle takes 655.36 seconds. A two-hour interval at that rate advances 720,000 steps: ten complete cycles plus 64,640 steps. These are illustrative counter calculations. They do not describe a measured UG62 payload rate or authorize an assumed recording duration with any particular installation.
+
+The example explains why an integer alone cannot be a long-duration record identifier. The same value can occur repeatedly in one legitimate epoch. It also exposes an endpoint convention: an interval containing a stated number of increments is not automatically a file with that same number of records. Including both the starting and ending observations adds an endpoint. Specify whether an expected count refers to generated events, transitions between them or records inside a half-open time interval before comparing it with a delivered row count.
+
+For a smaller eight-bit example, the counter space contains 256 values. A transition from 250 to 1 has a forward modular distance of seven under the stated model. The intervening values are 251, 252, 253, 254, 255 and zero. Ordinary subtraction gives a negative number, which does not express that forward distance. A receiver can use modular arithmetic to describe the transition, but it still needs evidence that these observations belong to the same epoch and that the unobserved advance is bounded.
+
+The [RFC Editor's serial-number arithmetic reference, RFC 1982](https://www.rfc-editor.org/rfc/rfc1982.html), explains finite serial spaces and the ambiguity of comparisons separated by half the space in its model. This is arithmetic background, not a statement that a UG62 payload implements that RFC. For an eight-bit space, values separated by 128 have no defined forward ordering under that comparison rule. A full unseen cycle can also return the counter to the same integer. Neither case can be resolved by selecting whichever interpretation produces a reassuring completeness percentage.
+
+## Reconcile a known arrival sequence
+
+Build a small fixture whose producer history is known independently. In this example, one epoch generates twelve logical records: 250 through 255, then zero through five. Each counter increment represents one record. The receiver obtains the first eight records in order, then receives 4, another copy of 4, a late 3, and finally 5. Both copies of 4 carry identical producer data in this fixture. Record 2 never arrives. The delivered list therefore contains twelve rows, matching the expected count, while representing only eleven distinct producer records.
+
+| Arrival group | Observed counter values | What the known fixture establishes |
+| --- | --- | --- |
+| Initial delivery | 250, 251, 252, 253, 254, 255, 0, 1 | Ordinary rollover within one epoch |
+| Next delivery | 4 | Records 2 and 3 have not yet arrived |
+| Replay | 4 | A second delivery of the same producer record |
+| Late delivery | 3 | One earlier candidate gap is filled |
+| Final delivery | 5 | Record 2 remains missing when this fixture closes |
+
+At the first arrival of 4, the modular distance from 1 is three. That identifies two intervening candidate positions under the known fixture assumptions. It does not yet establish two permanent losses. When 3 arrives later, one candidate position is filled. A review that immediately adds every forward jump to a permanent loss total would overstate the missing count. A review that sorts all rows and discards every repeated integer without epoch and rollover context could create a different error.
+
+The fixture's final reconciliation is twelve deliveries, eleven unique logical records, one repeated delivery and one missing logical record. The late arrival is an observation about delivery order; it is not another missing record at closure. Keep those categories separate. A delivery can be late and still be retained successfully. An observation can be absent from the review set without proof that it was never generated. Use labels that match the actual producer and receiver evidence instead of collapsing every discrepancy into packet loss.
+
+Now change only the second copy of 4 so that its producer data differs from the first. The result is a same-identity conflict under this fixture's identity rules, not an ordinary replay that can be silently removed. Retain both versions and their source locators. The actual protocol must determine which fields are stable producer data and which transport fields may legitimately differ between deliveries. Comparing only the counter and timestamp can miss a conflict, while comparing entire wire messages can misclassify a legitimate resend with a changed transport header.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/ug62-vtol-drone-16h-long-endurance-flight.webp?v=1780407885" alt="UG62 catalog aircraft viewed obliquely from the right with the wings and tail structure visible" />
+
+## Define when a gap is still pending
+
+A continuity review needs a declared closing rule. Decide how the system distinguishes an open candidate gap from an unresolved or confirmed absence at the reporting boundary. The answer may depend on a documented reorder limit, a producer completion record, a validated segment manifest or other interface-specific evidence. An arbitrary pause in network traffic does not prove that every earlier record has arrived. A time-based reporting deadline can be operationally useful, but the report should identify the deadline as a boundary on available evidence.
+
+Preserve a bounded context for ordering decisions. With a finite counter, an observation that appears numerically behind the latest one could be late, restarted or separated by an unseen cycle. A valid interpretation may require a maximum unobserved advance established by the protocol or a separate trusted marker. If that condition is unavailable, mark the ordering ambiguous. Do not infer a loss count by treating a large modular distance as proof that thousands of individual measurements disappeared.
+
+Use the actual cadence definition when elapsed time contributes to a bound. A nominal sampling frequency is not proof of a fixed message rate if messages batch samples, change mode or pause intentionally. A trusted timestamp can add context, but its event meaning, continuity and reset behavior need their own documentation. Counter arithmetic and clock validation answer related but separate questions. Agreement between two fields produced by the same faulty transformation is weaker evidence than an independent producer manifest.
+
+If a late delivery arrives after a report has closed, preserve the original report and issue a traceable revision when the acceptance process permits it. Recompute the affected categories rather than simply adding another row to a file labeled complete. The revision should explain which gap changed, which evidence arrived and whether any downstream product needs to be regenerated. Keeping the earlier result makes the effect of late data inspectable without pretending that it was available at the original decision time.
+
+## Test boundaries with a declared fault manifest
+
+Ask for a controlled demonstration using the actual proposed recorder and interface, or a clearly identified replay environment when the hardware is unavailable. Begin with a known producer sequence and preserve it as the reference. Introduce separately identified cases: ordinary rollover, a missing logical record, an identical replay, a conflicting replay, a late arrival and a new epoch. Keep the expected result independent of the tool being evaluated. A dashboard counting its own accepted rows cannot independently establish how many producer records should exist.
+
+Include boundaries that convenient short captures may miss. Place a rollover at a file split, interrupt a transfer before replaying its tail, and present an epoch change near a repeated integer. The supplier should demonstrate how the actual interface handles those cases within its supported test arrangement. This is a data-chain acceptance exercise; it does not require an airborne test merely to discover how a parser interprets a counter. Any later representative acquisition should retain the configuration and evidence needed to explain which bench findings still apply.
+
+Compare the raw capture, the tool's classified output and the final exported dataset. For each injected case, verify the reported epoch, logical identity, original source locator and disposition. Check whether a file conversion drops the producer counter or replaces it with a fresh row index. Check whether a merged export preserves a conflict or silently keeps the last version encountered. These transformations can make a carefully instrumented acquisition difficult to audit even when its original files remain intact.
+
+Require the report to retain unsupported and ambiguous cases as explicit outcomes. A tool can legitimately decline to infer ordering across an undocumented reset. That response is more useful than a precise missing-record estimate built on an unknown assumption. Record which evidence would resolve the case and who owns it. The acceptance decision can then distinguish an interface limitation, an implementation defect and an incomplete demonstration, each of which calls for a different response.
+
+## Request the continuity evidence with the UG62 configuration
+
+For a proposed UG62 monitoring package, identify the payload, producer firmware, recorder, transport and export application separately. Request the actual record and counter definitions, the scope of any session identity, the reset behavior and a representative original capture. Ask which parts of the proposed chain already exist and which are integration work. The aircraft's long-duration positioning does not establish those interfaces or prove that an offered recorder retains every observation.
+
+The receiving package should make one finding reproducible from end to end. A reviewer should be able to locate a flagged arrival in the raw evidence, recover its identity, follow the applicable rollover or epoch rule, and reconcile its disposition with the final dataset. Preserve the fault manifest, processing version and source-file identities. Reopen the relevant checks when counter semantics, firmware, buffering, reconnect handling or export behavior changes; a new aircraft flight video cannot substitute for that evidence.
+
+Use the [UG62 product and configuration inquiry page](https://store.uniteduav.com/products/ug62-hybrid-vtol-drone?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_ug62_counter_records_20261203&utm_content=ug62_payload_counter_rollover) to request a matching aircraft and payload evidence package. State the observation chain your team needs to review and the distinctions the delivered record must preserve. A useful supplier response shows how ordinary rollover remains continuous, how a replay remains distinguishable from a new observation, and how uncertain boundaries remain visible. That gives the buyer a concrete basis for evaluating the data deliverable alongside the proposed aircraft configuration.
