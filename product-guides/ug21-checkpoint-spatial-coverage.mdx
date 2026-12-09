@@ -1,0 +1,88 @@
+---
+title: "UG21 Mapping Checkpoints: Reveal Spatial Gaps Behind a Low Error Score"
+description: "Review checkpoint location, regional sampling and untouched validation before applying a mapping error summary to an entire project area. Includes an original weighting example."
+sidebarTitle: "UG21 checkpoint spatial coverage"
+---
+
+Published by UNITED UAV Official
+
+A mapping report can contain many checkpoints and still provide little evidence about the ground that matters most to its buyer. Points may cluster beside an accessible road while a distant slope, an outer corridor section or a separate processing block receives almost no independent attention. A pooled error score then summarizes where observations were collected. Its precision on the page does not establish that every part of the delivered map has been evaluated equally well.
+
+The [UG21 aircraft and configuration page](https://store.uniteduav.com/products/ug21-vtol-fixed-wing-drone?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_ug21_checkpoint_spatial_20261210&utm_content=ug21_checkpoint_spatial_coverage) identifies a fixed-wing VTOL platform for mapping, infrastructure inspection and environmental monitoring. Those applications make spatial verification a useful purchasing question. The aircraft listing does not establish the camera, control network, processing method or positional accuracy of a proposed mapping package. This guide addresses the evidence a receiver should request for that package. All regions, counts and discrepancies used in the numerical example are fictional; they are neither UG21 measurements nor a survey sampling prescription.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/ug21-vtol-fixed-wing-drone-main-view.webp?v=1780037620" alt="Oblique view of the UG21 wing-shaped aircraft with UNITED UAV markings and four lift propellers" />
+
+## Put the checkpoints on the requested area
+
+Begin with the area the customer actually needs to use. Preserve its boundary and the revision under review, then display the checkpoints on that same map. Include the delivered image or surface footprint and any excluded areas. A rectangular file extent is not necessarily the commissioned area, and an attractive overview can make untested margins difficult to notice. The reviewer needs to see which observations support which parts of the requested deliverable before interpreting a project-wide statistic.
+
+Identify meaningful regions before looking for a favorable result. Depending on the project, useful distinctions might include separate acquisition blocks, terrain types, control-network segments, processing batches or areas with different image geometry. Record why each distinction matters. Administrative parcels may be convenient labels without corresponding to any change in the error process. Conversely, a long corridor can contain a troublesome transition inside one parcel. The objective is a defensible relationship between the verification design and the conditions the data must represent.
+
+Show the actual locations rather than only a count per region. Several points near one junction can leave most of a nominally sampled region unsupported. For each point, retain the physical feature, source observation, reference method, coordinate basis and role in processing. A marker placed at the center of a large region conveys far less information than its surveyed location. The receiving map should allow another reviewer to recognize a cluster, an untested edge or a disconnected block without reconstructing the project from separate spreadsheets.
+
+Keep accessibility visible as a selection factor. Roads, clearings and recognizable paved features can be easier to observe than other surfaces. That convenience may be appropriate for a limited question, but it should not silently become evidence for terrain or features with different reconstruction behavior. Ask what prevented observations in the missing conditions and what other evidence is available. An explicit restricted verification scope is more useful than extending a local result to an entire project because the point total looks substantial.
+
+## Distinguish independent reference points from independent coverage
+
+A checkpoint used to evaluate an output should have a documented relationship to the processing that produced it. Ask whether it was used as control, used to tune a correction, inspected during troubleshooting or kept untouched for the final assessment. A point held outside the adjustment can provide independent reference evidence at its location. That role does not automatically make its neighborhood representative of every other location in the project. Processing independence and geographic coverage answer different questions.
+
+Nearby points can share sources of error. They may rely on similar image geometry, a common local control weakness, the same surface interpretation or one processing artifact. This does not mean every nearby pair is correlated, and distance alone cannot establish a dependence model. It does mean that adding more observations in one easy neighborhood may reveal less about a distant area than the raw increase in sample count suggests. Preserve the plausible shared conditions when interpreting the collection.
+
+Avoid turning repeated measurements of one feature into additional spatial locations. Re-observing a target can help assess reference repeatability or feature interpretation, but it does not extend the map area represented by that target. Keep the physical location count separate from the number of repeat readings and from the number of output revisions tested. These denominators can all be useful. Combining them into one checkpoint total obscures whether a larger report reflects wider coverage or simply more activity at the same places.
+
+Reference quality remains part of the comparison. If an entire region uses a different reference method or coordinate realization, a regional difference may have more than one explanation. Retain the relevant survey quality and transformation information. A map of large discrepancies is a diagnostic starting point, not proof that the aircraft caused them. The receiving review should identify whether further work belongs with reference observations, feature matching, reconstruction or another part of the chain before asking the supplier to correct the final product.
+
+## Calculate what a pooled score actually weights
+
+Consider a fictional requested area divided into Region A and Region B. Region A occupies 20 percent of the area and contains ten checkpoints. Region B occupies the remaining 80 percent and contains two. To keep the arithmetic transparent, assume every observed radial horizontal discrepancy in A is 0.10 metres and every observed discrepancy in B is 0.50 metres. The constant values are a teaching device, not a realistic error distribution. The regions are assumed nonoverlapping and together cover the fictional requested area.
+
+| Region | Share of requested area | Checkpoint count | Assumed discrepancy at every observed point | Mean squared discrepancy |
+| --- | --- | --- | --- | --- |
+| A | 20 percent | 10 | 0.10 m | 0.01 square metres |
+| B | 80 percent | 2 | 0.50 m | 0.25 square metres |
+
+Pooling the twelve observed points gives a mean squared discrepancy of 0.05 square metres: ten times 0.01 plus two times 0.25, divided by twelve. Its square root is about 0.224 metres. Region A supplies about 83.3 percent of the observations even though it covers only one fifth of the requested area. The calculation is valid as a summary of this observed point set. The question is what the buyer is entitled to infer from the places and conditions represented by that set.
+
+Now make a different, explicitly labeled calculation. Weight the two observed regional mean squares by their area shares: 0.20 times 0.01 plus 0.80 times 0.25 gives 0.202 square metres. Taking the square root gives about 0.449 metres. This is an area-standardized scenario summary built from the stated regional observations. It answers a different weighting question from the pooled point calculation. The operation weights squared discrepancies before taking the root; averaging the two regional root values by area would produce a different statistic.
+
+The second number does not repair a weak sampling design. Two convenient observations in B may provide a poor estimate of error across its large area. Area weighting cannot invent information about the unsampled parts, establish unbiased regional estimates or create a confidence level. Retain both calculations with their definitions, then ask whether each regional sample supports its intended inference. These hypothetical calculations do not establish the positional accuracy of a UG21 deliverable or replace the project's agreed assessment requirements.
+
+## Keep unobserved regions out of a false average
+
+A region with no usable checkpoint has no observed regional discrepancy summary. Do not give it zero error simply because a spreadsheet requires a numeric entry. That substitution rewards missing evidence. Also avoid dropping the region and presenting a renormalized result as though it still describes the original requested area. A summary over the observed subset can be useful when its denominator and geographic scope are explicit, with the unobserved area carried as a separate limitation.
+
+Record exclusions at point and region level. A point may be unusable because the feature changed, the reference observation failed, the output obscures its center or the coordinate basis remains unresolved. Those cases are different from a usable point showing a large discrepancy. Preserve the original observation and the reason for its disposition. If a supplier remeasures or replaces the point, keep the link to the earlier record so a lower final score cannot conceal the conditions that produced the initial exception.
+
+Look at whether exclusions change spatial support. Removing several difficult points from one outer block may improve the pooled score while leaving that block poorly evaluated. Report the planned locations, usable locations and excluded locations on the same receiving map. The reviewer can then see whether the evidence still supports the part of the project needed for the intended use. A single percentage of retained checkpoints may hide that all the missing observations came from the same important region.
+
+Where an alternative verification method is proposed, state what it can establish. Relative agreement along a seam, visual alignment with another image and a surveyed checkpoint comparison describe different evidence. A smooth mosaic can be internally consistent while remaining displaced relative to the required reference. Conversely, a small set of accurate points does not demonstrate that every seam or surface between them is usable. Keep these checks complementary instead of allowing one convenient test to stand in for every missing regional observation.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/ug21-vtol-drone-long-endurance-flight.webp?v=1780037628" alt="Top view of the UG21 aircraft showing its four lift propellers and UNITED UAV markings across the wings" />
+
+## Use geographic holdouts for the question they can answer
+
+If the workflow fits a correction or another model from reference observations, consider whether a random point split mixes the same neighborhoods into both fitting and evaluation sets. A diagnostic split by meaningful geographic groups can reveal a transfer problem that nearby randomly separated points conceal. The grouping needs a reason grounded in the project. An arbitrary checkerboard is not automatically an independence guarantee, especially when neighboring blocks still share imagery, control or processing effects.
+
+The [official scikit-learn discussion of grouped cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data) explains the general distinction between independent samples and dependent groups, and keeping evaluation groups separate from fitting groups. It is methodological background, not a photogrammetry standard or evidence that a UG21 package uses that software. A mapping specialist must define which grouping, if any, addresses the actual processing decision. No particular library or model is required to make the point-role ledger inspectable.
+
+Keep the scope of the holdout precise. If a reconstruction already includes imagery from both regions, withholding ground checkpoints in one region does not turn that region into an unseen acquisition. It tests the output against references not used in the specified fitting step. If the intended question is performance on a different acquisition block, terrain or project, the validation design must actually separate that condition. State which data were withheld from which operation instead of applying the word independent to the entire workflow.
+
+Separate diagnostic iteration from final verification. Repeatedly inspecting the same held-out region while changing the method gradually makes it part of development. Preserve those results as diagnostics and arrange appropriate untouched verification for the final claim. Identify the processing revision tested and the information available to the person selecting changes. This prevents a report from presenting a familiar test set as fresh evidence after many rounds of tuning, while allowing the engineering team to learn from earlier failures transparently.
+
+## Present a spatial evidence record a receiver can audit
+
+Deliver the checkpoint locations and per-point discrepancies alongside the headline statistic. Include regional membership, point role, source revision and exclusion status in the same traceable record. The map and table should agree on which points entered each summary. Retain signed coordinate differences where available, because a scalar radial value does not reveal direction. The purpose is to let the receiver examine the spatial pattern without having to accept an unexplained number copied from a processing dashboard.
+
+For each region, report the observed sample count and the basis for any weighting. If the record includes area-standardized results, identify the area boundary, area calculation and treatment of exclusions or overlapping regions. Verify that the regional shares sum to the intended denominator. A changed boundary can change the summary even when no point changes. Keep the old boundary and calculation when issuing a revision so the reviewer can distinguish improved data from a different reporting scope.
+
+Add a clear statement of geographic support to the acceptance disposition. A region may have suitable independent observations, limited observations that support a narrower use, or no usable verification under the agreed method. Those statements should follow the evidence rather than an invented universal grading scale. Identify what additional observation or explanation would change the disposition. This gives procurement a concrete unresolved item and keeps an untested area from disappearing behind the overall result.
+
+Review the delivered package in the receiving coordinate environment. Confirm that checkpoint layers, region boundaries and mapping outputs refer to the intended revisions and compatible reference systems. A display reprojection or stale layer can create a misleading pattern before any statistic is calculated. Preserve the original source coordinates and the documented transformations so a later engineer can reproduce a flagged region. Geographic coverage is meaningful only when the evidence has been placed correctly on the area being discussed.
+
+## Bring the spatial-support question into the UG21 inquiry
+
+Identify the intended mapping use, the requested area and any regions where a wrong location would prevent the downstream task. Ask the supplier to identify the proposed aircraft, camera, positioning, processing and verification arrangement separately. The UG21 platform identity is the starting point for that discussion; it does not fill in those project-specific choices. Request a representative evidence package that shows the checkpoint map, role assignments, regional summaries, exclusions and the relation between diagnostic work and final verification.
+
+A useful demonstration should include a case in which a pooled score looks favorable but a region remains weakly supported. Ask the reviewer to explain that limitation from the supplied files, then identify the evidence needed before extending the claim. The result is an assessment of the review method, rather than a promise that adding a fixed number of points will resolve every map. Sampling and acceptance requirements still need to match the commissioned work and its professional responsibilities.
+
+Use the [UG21 product and configuration inquiry page](https://store.uniteduav.com/products/ug21-vtol-fixed-wing-drone?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_ug21_checkpoint_spatial_20261210&utm_content=ug21_checkpoint_spatial_coverage) when requesting that package. State which locations and conditions the data must support, and ask how the proposed evidence will show where that support ends. The supplier can then respond with a specific configuration and a reviewable verification plan. The buyer receives a clearer decision than a low aggregate error score whose geographic meaning remains unknown.
