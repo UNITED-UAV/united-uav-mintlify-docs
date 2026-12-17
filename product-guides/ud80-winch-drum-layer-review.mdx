@@ -1,0 +1,101 @@
+---
+title: "UD80 Winch Proposals: Read Line Pull and Speed at the Same Drum Layer"
+description: "Review UD80 descent-device proposals using simultaneous pull and speed records, explicit drum geometry and original conditional mechanics examples."
+sidebarTitle: "UD80 winch performance review"
+---
+
+Published by UNITED UAV Official
+
+A cargo-aircraft proposal lists a maximum line pull and a maximum line speed. A purchasing spreadsheet copies both into one row and treats them as a simultaneous capability. That combination may never have been demonstrated. For an arrangement that winds line onto a drum, the effective winding radius helps determine both quantities, and the highest value of each can belong to different operating conditions.
+
+Buyers assessing the [UD80 delivery aircraft](https://store.uniteduav.com/products/ud80-80kg-payload-delivery-drone?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_ud80_winch_layer_20261217&utm_content=ud80_winch_drum_layer_review) have a reason to ask this question. The current product selector offers configurations with or without a payload descent device, and the seller's technical information identifies UPDD-01. Those entries establish an offered configuration choice. They do not supply a drum-layer performance map or show that separate maximum figures describe one operating point. This guide explains how to review the missing relationship before agreeing a technical submission.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/UD80-unfolded.webp?v=1757948978" alt="UD80 catalog aircraft with silver-white body, four extended black arms, propellers and landing legs" />
+
+## Identify the offered device before comparing its numbers
+
+Keep the aircraft identity, selected commercial option and descent-device identity as separate fields in the quotation. Ask which hardware revision, line specification, mounting arrangement and control configuration the performance document describes. A proposal that selects a descent option still needs to identify what equipment the supplier will actually deliver. Its data should remain attached to that configuration when a battery, attachment, controller or device revision changes.
+
+Establish whether the offered mechanism uses a wound drum and how it defines its relevant working states. The calculations below assume such a drum solely to expose a common comparison error. They do not establish the internal construction of UPDD-01. If the supplied mechanism uses another arrangement, request the applicable performance model and evidence instead. A useful question survives a hardware clarification; an assumed internal design can make the entire review misleading.
+
+The two gallery images here identify the UD80 aircraft presentation. They show expanded and folded configurations, without establishing the descent device's inclusion or internal geometry. The equipment schedule and the device-specific documents must answer those questions. This separation prevents a purchaser from treating an aircraft photograph as evidence for a particular line mechanism or accepting a component datasheet that belongs to a different supplied option.
+
+## Read one performance row across all its conditions
+
+A usable performance row should identify the direction of motion, line force, line speed, winding state and applicable duration. It should also state the input supply and control mode under which those observations were obtained. Reading across that row preserves the simultaneous condition. Taking the largest force from one row and the largest speed from another constructs a new claim that the original table may not support.
+
+The distinction also applies within a single headline. A no-load speed is not a measured speed at the maximum declared load. A short observation is not a continuous-duty result. Ask the supplier to retain the actual labels and supporting conditions rather than combining them into a simplified fastest-and-strongest description. Missing conditions should remain visible so the purchasing team can see which comparison still needs evidence.
+
+Force and mass require different units. Line pull is a force, whereas a package label usually gives mass. The relationship to a suspended package depends on the actual arrangement and motion; the line-force calculation below does not establish a usable package mass. Keep newtons, newton-metres and metres per second distinct in the worksheet. Do not convert the fictional results into an aircraft payload limit or a device load recommendation.
+
+## Make the effective winding radius explicit
+
+For a drum model, use the distance from the rotation axis to the line's effective centreline at the working location. A bare core radius and a line centreline radius are not identical. Line diameter, the winding arrangement and the occupied layer can change that distance. Request the supplier's definition and the drawing or measurement on which it is based, particularly when a table labels conditions only as first layer or full drum.
+
+[Allied Power Products' line-speed guidance](https://alliedpower.com/resources/line-speed-guidelines/) explains that, at constant drum rotational speed, additional winding layers increase linear line speed. Its general guidance also describes the associated pull-versus-radius tradeoff for a given drum torque. This provides a reason to ask for the working layer in a proposal. It does not transfer that manufacturer's ratings, drum layout or operating instructions to the UD80's offered equipment.
+
+Different suppliers can define their reference states differently. Compare the physical definitions before comparing two first-layer figures. Record the line specification and any excluded line or retained wraps through the supplier's own documentation. The buyer's worksheet should identify which state a result represents; it should not invent a winding procedure or tell an operator how much line to remove to reach a preferred rating.
+
+## Relate torque, pull and speed in a conditional model
+
+Consider an idealized single-line drum with a tangential line force and an effective radius r. The torque associated with that force is T = F times r, so F = T / r. If the drum angular speed is omega in radians per second, the corresponding line speed is v = omega times r. These relationships describe geometry and mechanical quantities under the stated assumptions; they are not a control specification for the offered device.
+
+At unchanged drum torque, a larger effective radius reduces the corresponding tangential line force. At unchanged angular speed, it increases linear line speed. Keeping both assumptions visible matters. A real controller may change torque, rotational speed or both as the operating condition changes. The simple equations help a reviewer ask which quantities were held constant, but cannot supply an undocumented controller response or an installed load-speed curve.
+
+The simultaneous mechanical power at the line is F times v. Substituting the two expressions gives T times omega. For the idealized model, radius changes the division between force and speed while their product remains consistent with the same torque and angular speed. Losses, transient energy and other real effects need their own treatment in an actual system. This model does not equate drum output power with electrical input power.
+
+## Reproduce a small table before trusting a large one
+
+Assume a fictional drum torque of twelve newton-metres and an angular speed of two radians per second. Evaluate three effective radii: forty, fifty and sixty millimetres, converted to metres before calculation. Dividing twelve by 0.04 gives three hundred newtons; multiplying two by 0.04 gives 0.08 metres per second. Their product is twenty-four watts. Repeat the same calculation for the remaining radii without changing the assumptions.
+
+| Fictional effective radius | Assumed drum torque | Assumed angular speed | Corresponding line force | Corresponding line speed | Mechanical power |
+| --- | --- | --- | --- | --- | --- |
+| 0.04 m | 12 Nm | 2 rad/s | 300 N | 0.08 m/s | 24 W |
+| 0.05 m | 12 Nm | 2 rad/s | 240 N | 0.10 m/s | 24 W |
+| 0.06 m | 12 Nm | 2 rad/s | 200 N | 0.12 m/s | 24 W |
+
+From the smallest to the largest radius, the corresponding force falls from three hundred to two hundred newtons, a reduction of one third. Speed rises from 0.08 to 0.12 metres per second, an increase of fifty percent. Neither percentage is a UD80 derating rule. Every value in this table is an invented analytical input or its calculated consequence, with no claim that the offered descent device has these dimensions, settings or capabilities.
+
+## Reject a mixed-maximum operating point
+
+Now take the three-hundred-newton value from the first row and the 0.12-metre-per-second value from the last. Multiplying them gives thirty-six watts, exceeding the fictional table's twenty-four-watt simultaneous mechanical output by fifty percent. The spreadsheet has created a point that is incompatible with the assumptions used to generate the rows. Both copied values were individually correct; their association was the error.
+
+This consistency check does not determine the real equipment's maximum power. A different torque, speed or input condition could produce another valid operating point if the actual device supports it. The purchasing question is whether the supplier has supplied evidence for that particular combination. Preserve each original row and its conditions, then mark the mixed combination unsupported until an applicable curve or observation establishes it.
+
+## Distinguish constant force from constant torque
+
+A load requirement can ask for similar line force over a changing winding radius. That is a different condition from the constant-torque fixture. For a hypothetical requested force of two hundred fifty newtons, the required torque is ten newton-metres at forty millimetres, twelve and a half at fifty millimetres and fifteen at sixty millimetres. The required torque grows with radius even though the requested force remains unchanged.
+
+If that fictional mechanism had a twelve-newton-metre torque ceiling, the requirement would already exceed it at fifty millimetres and remain beyond it at sixty. This is a conditional comparison, not a statement about UPDD-01. It demonstrates why a proposal needs the full applicable working range rather than a favourable reference point. Actual available torque, control limits and permissible conditions must come from the documentation and evidence for the supplied configuration.
+
+Likewise, maintaining a chosen linear speed while radius changes requires a different rotational speed in this model. At 0.10 metres per second, the required angular speed is 2.5 radians per second at forty millimetres and approximately 1.667 at sixty. A constant line-speed statement therefore needs an explanation of its applicable conditions and control behaviour. The calculation does not establish that a particular device senses radius or compensates for it.
+
+<img src="https://store.uniteduav.com/cdn/shop/files/UD80-folded.webp?v=1757948958" alt="Folded UD80 catalog aircraft with silver-white body, black arms and propellers above the frame and landing legs visible" />
+
+## Keep a whole-travel claim separate from a local observation
+
+A result at one winding state does not describe every point during a complete retraction or payout. Ask how the supplier relates its individual observations to the travel range it claims. The document should identify transitions between winding states, the applicable line specification and any range excluded from the stated performance. An unlabelled average can conceal a slower section, a different limiting condition or an observation taken over only part of the travel.
+
+A useful submission retains the local evidence and the complete-travel summary together. The reviewer can then see whether the summary was measured over the claimed range or calculated from selected points. If winding irregularity or another physical effect makes the effective radius uncertain, request its treatment and the resulting limitation. Do not assign an exact radius to a full-drum label merely because the spreadsheet requires a number.
+
+## Separate motion, holding and duration claims
+
+Retraction, controlled payout and holding a stationary line are separate conditions to identify. At zero line speed, the product of force and speed is zero, but that observation does not establish unlimited holding force. The applicable holding mechanism and its documented limits remain separate evidence. Similarly, a pulling result does not by itself establish controlled lowering behaviour. Request the function-specific information that belongs to the actual device and direction.
+
+Duration must stay attached to a moving performance claim. In the fictional twenty-four-watt mechanical-output example, thirty seconds corresponds to seven hundred twenty joules of mechanical work, while one hundred twenty seconds corresponds to two thousand eight hundred eighty joules. That calculation describes output work under an assumed constant point. It does not estimate motor heating, electrical consumption, cooling performance or an allowable duty cycle.
+
+Ask which duration and repetition conditions the supplier's evidence covers, and how any rest or recovery requirement is defined in its applicable documentation. Keep environmental and supply conditions with the result as well. A brief demonstration and a sustained-duty statement answer different purchasing questions. The worksheet should expose the distinction without inventing a universal test duration, temperature limit or approval for an airborne demonstration.
+
+## Turn the comparison into a focused supplier request
+
+Request a device-specific performance schedule tied to the selected UD80 quotation. Each relevant row should carry configuration revision, line specification, winding-state definition, motion direction, load or line-force basis, speed, supply conditions, control mode and observation duration. Add the source document revision and the basis of each value, distinguishing measured results from a declared rating or a modelled estimate. This makes omissions visible before numbers are ranked.
+
+Require the report to distinguish command values from measured outputs. A setting labelled speed could describe motor rotation, drum rotation or a target linear speed. Its displayed value does not establish the actual speed of the moving line. Similarly, a force estimate derived from motor current needs a documented conversion and treatment of transmission losses. Retain the measurement location, instrument identification and applicable uncertainty alongside each reported result. A plotted estimate should remain identified as an estimate when it is compared with a direct line-force measurement.
+
+For a proposed requirement, ask the supplier to identify the applicable simultaneous operating region and any conditions outside it. Where the submitted table covers only a reference layer, leave other layers unresolved until the appropriate information is available. The buyer can then request a targeted clarification, rather than a general assurance that the device is suitable. Technical evidence should answer the defined combination of force, speed and working state.
+
+Use the [UD80 product page](https://store.uniteduav.com/products/ud80-80kg-payload-delivery-drone?utm_source=mintlify&utm_medium=referral&utm_campaign=mintlify_ud80_winch_layer_20261217&utm_content=ud80_winch_drum_layer_review) to identify the aircraft and offered descent-device option in that enquiry. Attach the proposed delivery arrangement and the evidence question, while leaving physical assessment to the supplier's qualified team under its approved procedures. The resulting comparison should show which combinations are supported, which depend on a declared model and which still need information before the technical offer can be accepted.
+
+## Sources and scope
+
+UD80 identity, selectable descent-device configuration, seller device designation and both aircraft images were checked against current UNITED UAV storefront sources on December 17, 2026. The linked manufacturer's general guidance supplies context for the drum-layer question. All numerical examples are original fictional mechanics exercises. They establish no UD80 or UPDD-01 load rating, operating setting, internal drum construction, holding capability or flight result, and provide no physical operating procedure.
